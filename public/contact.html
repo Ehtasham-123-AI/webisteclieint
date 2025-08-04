@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact page</title>
+     <!-- attach botstrap -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK" crossorigin="anonymous"></script>
+     <!-- attach css -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- attach fontawsom  -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+</head>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getDatabase, ref, onChildAdded } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAlLdN1gLy3LlEJakxiUMFwDmlQ_s8XvXg",
+    authDomain: "fmp-project-1e24b.firebaseapp.com",
+    projectId: "fmp-project-1e24b",
+    storageBucket: "fmp-project-1e24b.appspot.com",
+    messagingSenderId: "22498569138",
+    appId: "1:22498569138:web:1e9ab28ca79e0c73e152ab",
+    measurementId: "G-FCX4B9HDGE"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+ 
+// logo image show
+var sliderRef = ref(db,"sliderdb");
+var logo_show = document.querySelector(".navbar-brand");
+onChildAdded(sliderRef,(data)=>{
+  var logo = data.val();
+  logo_show.innerHTML = `<img src="${logo.logo_img}" class="d-inline-block align-text-top width="100" height="50" alt="ZeeFashion Logo"">`;
+});
+
+
+
+// menus shows data
+var menuListRef = ref(db,"menuListDb");
+onChildAdded(menuListRef,(data)=>{
+  var menus_show = document.querySelector('.navbar-nav.me-auto.mb-2.mb-lg-0');
+  var menus = data.val();
+ var liwrapper = document.createElement('li');
+ liwrapper.className = "nav-item";
+ liwrapper.innerHTML = `<a href="${menus.page_path}" class="nav-link text-white">${menus.val}</a>`;
+ menus_show.appendChild(liwrapper);
+
+ // fotter links
+
+ var fotter_menue = document.querySelector('.col-lg-3.col-md-6.mb-4');
+ var foterliwrapper = document.createElement('li');
+ foterliwrapper.innerHTML = `<a href="${menus.page_path}" class="text-dark">${menus.val}</a>`;
+ fotter_menue.appendChild(foterliwrapper);
+});
+
+//  fotter contact info
+var infoListRef = ref(db,"infoListDb");
+onChildAdded(infoListRef, (data)=>{
+  var info = data.val();
+var fotter_info_contact = document.querySelector('.col-lg-2.col-md-6.mb-4');
+var fotterdivwrapper = document.createElement('div');
+fotterdivwrapper.innerHTML =
+ ` <p>${info.val}</p>
+   <p>${info.phone_no}</p>`;
+ fotter_info_contact.appendChild(fotterdivwrapper);
+});
+</script>
+<body>
+     <!-- navbar -->
+<nav class="navbar navbar-expand-lg bg-dark">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+       <a class="navbar-brand" href="index.html">
+      <img src="...." alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+      Logo Here
+      </a>
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+       <!-- nav links -->
+      </ul>
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- login and register links -->
+         <li class="nav-item">
+          <a class="nav-link text-white" href="#"><i class="fa-solid fa-cart-shopping text-white mt-2 ms-4"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- start contact form -->
+<div class="container">
+        <form id="form" action="#">
+            <h1>Contact US</h1>
+            <div class="SucesssMeasge"></div>
+            <div class="input-control">
+                <label for="fullname">Full Name</label>
+                <input id="fullname" name="fullname" type="text">
+                <div class="error"></div>
+            </div>
+            <div class="input-control">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="text">
+                <div class="error"></div>
+            </div>
+            <div class="input-control">
+                <label for="phone">Phone</label>
+                <input id="phone"name="phone" type="text">
+                <div class="error"></div>
+            </div>
+            <div class="input-control">
+                <label for="measge">Message</label>
+                <textarea id="measge" cols="2" rows="6"></textarea>
+                <div class="error"></div>
+            </div>
+            <button type="button" onclick="addContact()">Submit</button>        
+        </form>
+    </div>
+<script>
+  function addContact() {
+    const contact_fullName = document.getElementById('fullname');
+    const contact_email = document.getElementById('email');
+    const contact_phone = document.getElementById('phone');
+    const contact_measge = document.getElementById('measge');
+
+    if (!(contact_fullName.value && contact_email.value && contact_phone.value && contact_measge.value.trim())) {
+      alert("Please enter all the data.");
+      return;
+    }
+
+    const id = Date.now().toString();
+    const obj = {
+      full_Name: contact_fullName.value,
+      email: contact_email.value,
+      phone: contact_phone.value,
+      measge: contact_measge.value,
+      id: id
+    };
+
+    import("https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js")
+      .then(({ initializeApp }) => {
+        return import("https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js").then(({ getDatabase, ref, set }) => {
+          const firebaseConfig = {
+            apiKey: "AIzaSyAlLdN1gLy3LlEJakxiUMFwDmlQ_s8XvXg",
+            authDomain: "fmp-project-1e24b.firebaseapp.com",
+            projectId: "fmp-project-1e24b",
+            storageBucket: "fmp-project-1e24b.appspot.com",
+            messagingSenderId: "22498569138",
+            appId: "1:22498569138:web:1e9ab28ca79e0c73e152ab",
+            measurementId: "G-FCX4B9HDGE"
+          };
+
+          const app = initializeApp(firebaseConfig);
+          const db = getDatabase(app);
+          return set(ref(db, `contactListDb/${id}`), obj);
+        });
+      })
+      .then(() => {
+        contact_fullName.value = "";
+        contact_email.value = "";
+        contact_phone.value = "";
+        contact_measge.value = "";
+        alert("Message submitted!");
+      })
+      .catch((err) => {
+        console.error(err);
+        alert("Something went wrong.");
+      });
+  }
+</script>
+
+
+
+ <!-- end contact form -->
+    <!-- start Fotter -->
+  <footer class="bg-light text-center text-lg-start mt-5">
+  <div class="container p-4">
+    <div class="row">
+      <div class="col-lg-6 col-md-12 mb-4">
+        <h5 class="text-uppercase">About Us</h5>
+        <p>
+Welcome to [PKGrocery]! At [PKGrocery],   </p>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="text-uppercase">Quick Links</h5>
+        <ul class="list-unstyled mb-0">
+          <!-- fotter links -->
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5 class="text-uppercase">Contact</h5>
+          <!-- contact info -->
+      </div>
+    </div>
+  </div>
+  <div class="text-center p-3 bg-dark text-white">
+    © 2025 Your Company PK Grocery Store
+  </div>
+</footer>
+<script src="app.js"></script>
+<script type="module" src="adminPanel/logic/contactinformation.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aboutpage</title>
+     <!-- attach botstrap -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK" crossorigin="anonymous"></script>
+     <!-- attach css -->
+    <link rel="stylesheet" href="style.css">
+    <!-- attach fontawsom  -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+     <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getDatabase, ref, onChildAdded } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAlLdN1gLy3LlEJakxiUMFwDmlQ_s8XvXg",
+    authDomain: "fmp-project-1e24b.firebaseapp.com",
+    projectId: "fmp-project-1e24b",
+    storageBucket: "fmp-project-1e24b.appspot.com",
+    messagingSenderId: "22498569138",
+    appId: "1:22498569138:web:1e9ab28ca79e0c73e152ab",
+    measurementId: "G-FCX4B9HDGE"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  var FMPdbAbout = ref(db, "FMPdbAbout");
+  var paraShow = document.getElementById('about-para');
+//   var latestProductShow = document.querySelector("#Latest_product_show");
+  onChildAdded(FMPdbAbout, (data) => {
+  var about = data.val();
+   var p_element = document.createElement('p');
+   p_element.innerHTML = `<p>${about.para}</p>`;
+   paraShow.appendChild(p_element);
+ var card = document.createElement('div');
+ card.className = "card"
+card.className = "card";
+ card.innerHTML = `
+   <div class="card">
+        <img src="${about.image}" class="card-img-top" alt="${about.title}" style="height: 200px; width: 200px; object-fit: cover; display:inline-block;">
+        <h2 class="h_style">${about.title}</h2>
+          <p class="p_style">${about.text}</p>
+  </div>
+    `;
+    paraShow.appendChild(card);
+});
+
+// logo here
+
+// logo image show
+var sliderRef = ref(db,"sliderdb");
+var logo_show = document.querySelector(".navbar-brand");
+onChildAdded(sliderRef,(data)=>{
+  var logo = data.val();
+  logo_show.innerHTML = `<img src="${logo.logo_img}" class="d-inline-block align-text-top width="100" height="50" alt="ZeeFashion Logo"">`;
+});
+// menus shows data
+var menuListRef = ref(db,"menuListDb");
+onChildAdded(menuListRef,(data)=>{
+  var menus_show = document.querySelector('.navbar-nav.me-auto.mb-2.mb-lg-0');
+  var menus = data.val();
+ var liwrapper = document.createElement('li');
+ liwrapper.className = "nav-item";
+ liwrapper.innerHTML = `<a href="${menus.page_path}" class="nav-link text-white">${menus.val}</a>`;
+ menus_show.appendChild(liwrapper);
+
+ // fotter links
+
+ var fotter_menue = document.querySelector('.col-lg-3.col-md-6.mb-4');
+ var foterliwrapper = document.createElement('li');
+ foterliwrapper.innerHTML = `<a href="${menus.page_path}" class="text-dark">${menus.val}</a>`;
+ fotter_menue.appendChild(foterliwrapper);
+});
+//  fotter contact info
+var infoListRef = ref(db,"infoListDb");
+onChildAdded(infoListRef, (data)=>{
+  var info = data.val();
+var fotter_info_contact = document.querySelector('.col-lg-2.col-md-6.mb-4');
+var fotterdivwrapper = document.createElement('div');
+fotterdivwrapper.innerHTML =
+ ` <p>${info.val}</p>
+   <p>${info.phone_no}</p>`;
+ fotter_info_contact.appendChild(fotterdivwrapper);
+});
+</script>
+</head>
+<body>
+     <!-- navbar -->
+<nav class="navbar navbar-expand-lg bg-dark">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+       <a class="navbar-brand" href="index.html">
+      <!-- <img src="...." alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+      Bootstrap -->
+      </a>
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+       <!-- nav inks -->
+    </ul>
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- login and register links -->
+         <li class="nav-item">
+          <a class="nav-link text-white" href="#"><i class="fa-solid fa-cart-shopping text-white mt-2 ms-4"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+ <!-- start about us -->
+  <form>
+      <h2>About us</h2>
+      <p id="about-para"></p>
+  </form>
+       <!-- end about us -->
+    <!-- start Fotter -->
+  <footer class="bg-light text-center text-lg-start mt-5">
+  <div class="container p-4">
+    <div class="row">
+      <div class="col-lg-6 col-md-12 mb-4">
+        <h5 class="text-uppercase">About Us</h5>
+        <p>
+          We are a leading supplier of quality fabrics and accessories. Follow us for more updates.
+        </p>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="text-uppercase">Quick Links</h5>
+        <ul class="list-unstyled mb-0">
+        <!-- fotter links -->
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5 class="text-uppercase">Contact</h5>
+        <div>
+          <!-- contact info save email and phone no -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="text-center p-3 bg-dark text-white">
+  © 2025 Your Company PK Grocery Store
+  </div>
+</footer>
+</body>
+</body>
+</html>

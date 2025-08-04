@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Page</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK" crossorigin="anonymous"></script>
+<style>
+#st{
+   margin :10px
+}#image_style{
+   height: 100px;
+   width: 100px;
+  display: block;
+  margin: auto;
+}h3{
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<h3>Contact Info</h3>
+   <section class="mh-100" style="background-color: white;">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col col-lg-9 col-xl-7">
+        <div class="card rounded-3">
+          <div class="card-body p-4">
+            <form class="row row-cols-lg-auto g-3 justify-content-center align-items-center mb-4 pb-2" >
+              <div class="col-12">
+                <div data-mdb-input-init class="form-outline">
+                  <input type="email" id="email-item" class="form-control" />
+                  <label class="form-label" for="email-item">Enter a Email here</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div data-mdb-input-init class="form-outline">
+                  <input type="number" id="phone-no" class="form-control" />
+                  <label class="form-label" for="phone_no">Enter a Phone here</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary" onclick="addinfo()">Save</button>
+              </div>
+              <div class="col-12">
+                <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-warning" onclick="clearButton()" id="clearbtn">Delete All Menus</button>
+              </div>
+            </form>
+            <table class="table mb-2" id="table_head">
+              <thead>
+                <tr>
+                  <th scope="col">Email</th>
+                  <th scope="col">Phone #</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="table_body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module" src="logic/contactinfo.js"></script>
+</body>
+
+</html>
